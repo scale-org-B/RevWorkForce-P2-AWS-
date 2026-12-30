@@ -1,0 +1,36 @@
+
+services:
+
+  mysql:
+    image: mysql:8
+    container_name: rev-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: Root@1323
+      MYSQL_DATABASE: rev_workforce_p2_db
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+
+  backend:
+    image: revworkforce-backend
+    container_name: rev-backend
+    ports:
+      - "8084:8084"
+    depends_on:
+      - mysql
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/rev_workforce_p2_db
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: Root@1323
+
+  frontend:
+    image: revworkforce-frontend
+    container_name: rev-frontend
+    ports:
+      - "4200:80"
+    depends_on:
+      - backend
+
+volumes:
+  mysql-data:
